@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Menú Digital - Prototipo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e53935">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="brand">Casa de Comidas - Menú</h1>
+        <button id="btn-toggle-cart" class="cart-btn">Carrito (<span id="cart-count">0</span>)</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <p>Prototipo interactivo: selecciona la cantidad de cada producto y agrégalo al carrito. (Español latino - placeholders)</p>
+      </section>
+
+      <section id="products" class="products-grid" aria-label="Lista de productos">
+        <!-- Productos renderizados por JavaScript -->
+      </section>
+
+      <aside id="cart" class="cart" aria-hidden="true">
+        <h2>Tu pedido</h2>
+        <ul id="cart-items" class="cart-items"></ul>
+        <form id="customer-form" class="customer-form" aria-label="Datos del cliente" style="margin-top:0.5rem">
+          <label style="display:block;margin-bottom:.25rem">Nombre</label>
+          <input id="cust-name" type="text" placeholder="Nombre y apellido" style="width:100%;padding:.5rem;border-radius:6px;border:1px solid #ddd;margin-bottom:.5rem">
+          <label style="display:block;margin-bottom:.25rem">Teléfono</label>
+          <input id="cust-phone" type="tel" placeholder="Ej: 1123456789" style="width:100%;padding:.5rem;border-radius:6px;border:1px solid #ddd;margin-bottom:.5rem">
+          <label style="display:block;margin-bottom:.25rem">Tipo</label>
+          <select id="cust-type" style="width:100%;padding:.5rem;border-radius:6px;border:1px solid #ddd;margin-bottom:.5rem">
+            <option value="pickup">Recoger en local</option>
+            <option value="delivery">Enviar a domicilio</option>
+          </select>
+          <div id="addr-block" style="display:none">
+            <label style="display:block;margin-bottom:.25rem">Dirección</label>
+            <input id="cust-address" type="text" placeholder="Calle, número, ciudad, CP" style="width:100%;padding:.5rem;border-radius:6px;border:1px solid #ddd;margin-bottom:.5rem">
+          </div>
+        </form>
+        <div class="cart-summary">
+          <div>Total: <strong id="cart-total">$0.00</strong></div>
+          <button id="btn-checkout" class="btn primary">Finalizar pedido</button>
+          <button id="btn-generate-qr" class="btn">Generar QR de pago (Mercado Pago)</button>
+          <button id="btn-close-cart" class="btn">Cerrar</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>Versión prototipo — imágenes placeholders — Español latino</small>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <div id="qr-modal" class="cart" style="display:none;right:50%;transform:translateX(50%);max-width:360px;">
+      <h2>QR de Pago</h2>
+      <div style="text-align:center;">
+        <img id="qr-image" src="" alt="QR de pago" style="max-width:100%;height:auto;background:#fff;padding:6px;border-radius:8px;">
+        <div style="margin-top:0.5rem;display:flex;gap:0.5rem;justify-content:center;">
+          <button id="btn-copy-link" class="btn">Copiar enlace</button>
+          <button id="btn-close-qr" class="btn">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

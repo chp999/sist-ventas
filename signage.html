@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pantalla - Menú</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      body{background:linear-gradient(180deg,#fff 0%, #fff7f0 100%)}
+      .signage-item{display:flex;align-items:center;justify-content:center;height:80vh;flex-direction:column}
+      .signage-item img{width:60%;height:auto;max-height:420px;object-fit:cover;border-radius:12px}
+      .signage-item h2{font-size:2.4rem;margin:0.6rem 0}
+      .signage-item p{font-size:1.1rem;color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div id="signage" class="signage-item"></div>
+    </main>
+    <script src="signage.js"></script>
+  </body>
+  </html>
